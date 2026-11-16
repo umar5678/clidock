@@ -1,0 +1,34 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, "JetBrains Mono", "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  --color-accent-500: oklch(0.6 0.13 195);
+  --color-accent-600: oklch(0.52 0.12 195);
+  --color-accent-400: oklch(0.72 0.12 195);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-stone-50 font-sans text-[15px] text-stone-800 antialiased dark:bg-stone-950 dark:text-stone-200;
+}
+
+/* The window is an app, not a page: only chosen regions scroll. */
+body {
+  overflow: hidden;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, currentColor 22%, transparent) transparent;
+}
+
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-accent-500;
+}
