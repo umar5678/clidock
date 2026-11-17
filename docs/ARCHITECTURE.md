@@ -76,13 +76,14 @@ A desktop app does not inherit the PATH of your shell, so a CLI installed throug
 1. Make `internal/providers/<name>/` with a type that implements `core.Agent`.
 2. Keep parsing in a pure function (bytes in, events out), and test it with a recording of the real CLI.
 3. Map `core.ModeRead` and `core.ModeEdit` to the CLI's own flags. Never map either to a flag that skips permissions.
-4. Honour `TurnRequest.NoTools`: a plain answer, no tools, no saved session. The brief writer uses it.
+4. Honour `TurnRequest.NoTools`: a plain answer, no tools, no MCP servers, no hooks, no saved session. The brief writer uses it. Add a test that fails if a NoTools flag goes missing, as `TestNoToolsArgs` does for Claude.
 5. Add the adapter to the `Agents` list in `main.go`.
 
 ## Known gaps
 
 | Gap | Detail |
 | --- | --- |
+| Codex NoTools | `--sandbox read-only --ephemeral` is not tool-less: Codex can still run shell commands that only read. No no-tools flag is verified yet. |
 | Codex | From the docs only. Unknown: whether `codex exec resume <id>` accepts the flags after it, and the output of `codex login status`. Run it once and fix what differs. |
 | Windows | Every package but the window cross-compiles for Windows. The app itself was never built or run there. A CLI installed as a `.cmd` shim may need `cmd /c`. |
 | Approvals in the chat | Needs the CLI's two-way stream (`--input-format stream-json`) so the window can answer a permission request. One long process per turn replaces the stdin prompt. |

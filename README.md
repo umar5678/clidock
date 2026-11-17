@@ -68,7 +68,7 @@ Your CLI loads its usual setup in the workspace folder: `CLAUDE.md`, skills, MCP
 ## Tests
 
 ```bash
-go test ./...                    # 22 tests, no network, no CLI needed
+go test ./...                    # 23 tests, no network, no CLI needed
 CLIDOCK_LIVE=1 go test ./...      # plus 2 tests on the real claude: 5 short turns on a small model
 (cd frontend && pnpm test)
 ```

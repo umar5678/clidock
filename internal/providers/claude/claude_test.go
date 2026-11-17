@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"context"
 	"os"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -106,6 +107,35 @@ func TestArgs(t *testing.T) {
 	for _, a := range args(core.TurnRequest{Mode: core.ModeEdit}) {
 		if strings.Contains(a, "bypass") || strings.Contains(a, "dangerously") {
 			t.Errorf("an arg skips permissions: %s", a)
+		}
+	}
+}
+
+// The brief writer relies on NoTools for a plain answer. A dropped flag
+// would let built-in tools, MCP servers or hooks back in.
+func TestNoToolsArgs(t *testing.T) {
+	a := args(core.TurnRequest{NoTools: true, Mode: core.ModeEdit})
+	value := func(flag string) (string, bool) {
+		for i, x := range a {
+			if x == flag && i+1 < len(a) {
+				return a[i+1], true
+			}
+		}
+		return "", false
+	}
+	for flag, want := range map[string]string{"--tools": "", "--setting-sources": "", "--permission-mode": "manual", "--permission-prompts": "none"} {
+		if got, ok := value(flag); !ok || got != want {
+			t.Errorf("%s = %q (present %v), want %q: %q", flag, got, ok, want, a)
+		}
+	}
+	for _, flag := range []string{"--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence"} {
+		if !slices.Contains(a, flag) {
+			t.Errorf("NoTools args lack %s: %q", flag, a)
+		}
+	}
+	for _, x := range a {
+		if strings.Contains(x, "acceptEdits") || strings.Contains(x, "bypass") || strings.Contains(x, "dangerously") || x == "--mcp-config" {
+			t.Errorf("NoTools args contain %q: %q", x, a)
 		}
 	}
 }

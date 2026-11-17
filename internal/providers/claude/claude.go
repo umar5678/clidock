@@ -78,7 +78,13 @@ func args(req core.TurnRequest) []string {
 	}
 	switch {
 	case req.NoTools:
-		a = append(a, "--tools", "", "--no-session-persistence")
+		// --tools "" removes only the built-in tools. --strict-mcp-config
+		// with no --mcp-config loads no MCP server, and --setting-sources ""
+		// loads no user, project or local settings, so no hooks either.
+		// Checked on Claude Code 2.1.326: the init line shows no tools, no
+		// MCP servers and no slash commands.
+		a = append(a, "--tools", "", "--strict-mcp-config", "--setting-sources", "",
+			"--disable-slash-commands", "--no-session-persistence", "--permission-mode", "manual")
 	case req.Mode == core.ModeEdit:
 		a = append(a, "--permission-mode", "acceptEdits")
 	default:
