@@ -8,7 +8,7 @@ So the pattern is: a small desktop app that owns a folder of plain files, and ha
 
 | App | The folder holds | The agent does |
 | --- | --- | --- |
-| Interview practice (Capability) | question sets, transcripts of your answers, a ledger | writes the next interview from your weak spots, grades a transcript against a rubric |
+| Interview practice app | question sets, transcripts of your answers, a ledger | writes the next interview from your weak spots, grades a transcript against a rubric |
 | Personal workspace | notes, tasks, a decisions log | files a brain dump into the right notes, drafts the weekly review from the task log |
 | Inbox triage | exported mail or pasted threads | drafts replies in your voice, extracts tasks into the task file |
 | Reading notes | PDFs and highlights | answers questions with the page it found the answer on, writes the summary note |
