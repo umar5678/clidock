@@ -47,6 +47,19 @@ You use each CLI under its vendor's terms, with your own account. Read them if y
 | Windows, macOS | The code is there (`os_windows.go`). Nobody has built or run it yet. |
 | Approving a tool call from the chat | Not built. A call that needs approval is denied and shown. Use "Can edit" for file edits. |
 
+## Download
+
+Linux on x86-64. It needs glibc 2.34 or newer (Ubuntu 22.04, Debian 12, Fedora 35 or later) and the WebKitGTK 4.1 runtime, which pulls in GTK 3.
+
+```bash
+sudo apt install libwebkit2gtk-4.1-0        # Fedora: sudo dnf install webkit2gtk4.1
+curl -LO https://github.com/umar5678/clidock/releases/latest/download/clidock-linux-amd64.tar.gz
+tar -xzf clidock-linux-amd64.tar.gz
+./clidock/clidock
+```
+
+Then sign in once, in your own terminal: `claude auth login` or `codex login`. Each release lists the SHA-256 of the tarball. There is no Windows or macOS build yet.
+
 ## Build and run
 
 You need Go 1.26, Node 24 with pnpm, and on Linux the GTK 3 and WebKitGTK 4.1 development packages (`libgtk-3-dev libwebkit2gtk-4.1-dev` on Debian and Ubuntu).
