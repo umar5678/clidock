@@ -1,4 +1,4 @@
-import { LoaderCircle, Plus, Trash2 } from "lucide-react";
+import { LoaderCircle, Plus, TerminalSquare, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { isReady } from "../../lib/types.ts";
 import type { Chat } from "../../state/useChat.ts";
@@ -10,7 +10,10 @@ export function Sidebar({ chat, onSetup }: { chat: Chat; onSetup(): void }) {
 
   return (
     <aside className="flex w-64 shrink-0 flex-col border-r border-stone-200 bg-stone-100/70 dark:border-stone-800 dark:bg-stone-900/60">
-      <div className="p-3">
+      <div className="space-y-3 p-3">
+        <p className="flex items-center gap-2 px-1 pt-0.5 font-mono text-[14px] font-semibold tracking-tight">
+          <TerminalSquare className="size-4 text-accent-500" strokeWidth={2} /> clidock
+        </p>
         <button onClick={chat.newChat} className="flex h-9 w-full items-center gap-2 rounded-lg border border-stone-300 bg-white px-3 text-[14px] font-medium hover:border-stone-400 dark:border-stone-700 dark:bg-stone-900 dark:hover:border-stone-600">
           <Plus className="size-4" /> New chat
         </button>

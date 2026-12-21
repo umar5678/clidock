@@ -1,13 +1,35 @@
 # Clidock
 
-A desktop chat app that talks to the agent CLI already on your machine.
+Dock the agent CLI into any app.
 
-You have Claude Code or Codex installed and signed in. This app starts that binary for each message and shows the reply in a window: streamed text, the tools it ran, the ones it was refused. No API key, no second subscription, no account with us. There is no "us". It is a local app and a folder of files.
+If you have Claude Code or Codex, you already pay for an agent. Clidock lets a local app use it: an app you build for yourself, or one you ship to people who have their own CLI. The app calls one Go function, `agent.Run`, and gets back streamed text, the tools the agent ran and the ones it was refused. The CLI brings its own tools, skills and MCP servers, so the app gets an agent that reads and edits files, not a text box. No API key, no backend, no AI bill of your own.
+
+```go
+err := claude.New().Run(ctx, core.TurnRequest{
+	Prompt:    "Categorise the new rows in bank-2026-12.csv",
+	Workspace: "/home/you/books",
+	Mode:      core.ModeEdit,
+}, func(e core.Event) { /* text_delta, tool_start, tool_end, denied, done ... */ })
+```
+
+The pattern: the app owns a folder of plain files and hands it to the CLI as the workspace. The agent edits the files with its own tools. The app redraws them. A bookkeeping app, a freelancer CRM or an interview coach built this way needs no server and no AI subscription of its own. More in [docs/IDEAS.md](docs/IDEAS.md).
+
+Page with a live demo: [umarfarooq.io/clidock](https://umarfarooq.io/clidock)
+
+## The first app: a chat window
+
+This repo ships one app on the core, to prove it: a desktop chat for Claude Code and Codex, in Go with Wails and React.
+
+![A read only chat in Clidock. Claude Code read the file, found the bug, and its edit was refused and shown.](docs/clidock-light.png)
+
+Each message starts your CLI in the chat's workspace folder and shows the reply as it streams: text, the tools it ran, the ones it was refused. No account with us. There is no "us". It is a local app and a folder of files.
 
 ```
 you type  ->  the app starts `claude -p` in your workspace folder  ->  the CLI streams JSON
           <-  text, tool cards and denials render as they arrive   <-
 ```
+
+The core lives inside this repo for now. Splitting it into its own Go module, so any app can import it, is on the roadmap in [docs/IDEAS.md](docs/IDEAS.md).
 
 ## What it does not do
 
